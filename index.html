@@ -53,6 +53,7 @@ dialog::backdrop{background:#0b2328b3}
 .opts{display:grid;gap:8px;margin-top:10px}.opts button{min-height:48px;text-align:left;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:transparent}
 .opts .ok{background:var(--sun);color:#12333a;border-color:var(--sun)}.opts :disabled{cursor:default}.opts .no{text-decoration:line-through;color:var(--soft)}
 .chk{display:flex;gap:12px;align-items:center;min-height:44px}.spots{border:0;padding:0;margin:14px 0 6px}.spots legend{padding:0;font-weight:700}.spots>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.spots label{flex:1;padding:8px 0;line-height:1.4}.spots a{color:inherit;min-width:48px;min-height:44px;display:grid;place-items:center}
+#eat{margin-top:14px;padding:14px;border-radius:14px;background:light-dark(#fff4d6,#3a3320)}#eat h4{margin:0;font-size:17px}#eat p{font-size:15px}#eat .row{margin-top:10px}#eat .btn{flex:1 1 150px;font-size:16px;padding-inline:12px;background:var(--bg)}
 .chk input{width:24px;height:24px;flex:none;accent-color:var(--red)}
 label.f{display:grid;gap:4px;font-weight:500}
 input:not([type=checkbox],[type=radio]),select{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -151,6 +152,11 @@ function home(){
   <section class="w sec"><h2>${gname(g)} 체험 카드</h2>${all.length?`<p class="sub">${all.length}장 중 ${all.length-left.length}장에 도장을 받았어요.</p><div class="row">${['all',...new Set(all.map(c=>c.s))].map(s=>`<button class="chip" data-sub="${s}" aria-pressed="${s===sub}">${SUB[s]||'전체'}</button>`).join('')}</div><label class="f" style="margin-top:14px">카드 찾기<input id="find" type="search" value="${esc(find)}" placeholder="예: 별, 박물관, 분수"></label><div id="hits">${gridH(g)}</div>`:'<p class="sub">학교 공부를 모두 마쳤어요. 위에서 다른 학년의 카드를 골라 볼 수 있어요.</p>'}</section>
   ${kids().length>1?`<section class="duo"><div class="w sec"><h2>형제자매가 함께 가는 날</h2><p class="sub">같은 곳에서 나이에 맞는 역할을 하나씩 맡아요.</p>${DUO.map(([p,a,b])=>`<article><div><h3>${p}</h3><a href="${map(p)}" target="_blank" rel="noopener" style="color:inherit">가까운 곳 찾기</a></div><p><b>동생</b>${a}</p><p><b>언니·오빠·형·누나</b>${b}</p></article>`).join('')}</div></section>`:''}`}
 const pin=(n,a)=>'https://map.naver.com/p/search/'+encodeURIComponent(a+' '+n.replace(/\(.*\)/,''));
+// 고른 곳 근처 맛집. 평점은 앱에 담지 않고 지도에서 바로 본다
+const eat=(c,l)=>{const v=c.spots.find(v=>v[0]===l.spot),g=D.prefs.main?.region||'';if(!v&&c.spots.length&&l.spot!=='near')return '<h4>근처 맛집</h4><p>위에서 갈 곳을 고르면 그 근처 맛집을 찾아 줘요.</p>';
+  if(!v&&!g)return '<h4>근처 맛집</h4><p>우리 가족에서 동네를 정하면 동네 맛집을 찾아 줘요.</p>';
+  const q=v?v[1]+' '+v[0].replace(/\(.*\)/,'').trim():g,e=encodeURIComponent;
+  return `<h4>${esc(v?v[0]:g)} 근처 맛집</h4><p>지도에서 평점과 리뷰 수를 보고 세 곳쯤 비교해 골라요.</p><div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${e(q+' 근처 맛집')}">카카오맵에서 보기</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${e(q+' 근처 맛집')}">구글 지도에서 보기</a></div>`};
 const map=p=>'https://map.naver.com/p/search/'+encodeURIComponent(((D.prefs.main?.region||'')+' '+p).trim());
 function journal(){
   const k=cur(),a=C.map(c=>({c,l:log(c.id)})),done=a.filter(x=>x.l.done).sort((x,y)=>y.l.done.localeCompare(x.l.done)),plan=a.filter(x=>x.l.plan&&!x.l.done).sort((x,y)=>x.l.plan.localeCompare(y.l.plan));
@@ -178,6 +184,7 @@ function open(type,id,vals){
     <section><h3>퀴즈로 맛보기</h3><p>${c.quiz[0]}</p><div class="opts">${c.quiz[1].map((o,i)=>`<button data-opt="${i}">${o}</button>`).join('')}</div><p id="why" role="status" style="margin-top:8px"></p></section>
     <section><h3>집에서 해 보기</h3><p>${c.home}</p></section>
     <section><h3>직접 가 보기: ${c.place}</h3>${c.mis.map((m,i)=>`<label class="chk"><input type="checkbox" id="m${i}" data-mis="${i}" ${l.mis?.includes(i)?'checked':''}>${m}</label>`).join('')}${c.spots.length?`<fieldset class="spots"><legend>어디로 갈까요? 한 곳을 골라요</legend>${spots(c).map(([n,a],i)=>`<div><label class="chk"><input type="radio" name="spot" id="s${i}" value="${n}" ${l.spot===n?'checked':''}><span><b>${n}</b><br><small>${a}</small></span></label><a target="_blank" rel="noopener" href="${pin(n,a)}" aria-label="${n} 지도 보기">지도</a></div>`).join('')}<div><label class="chk"><input type="radio" name="spot" id="snear" value="near" ${l.spot==='near'?'checked':''}><span><b>우리 동네에서 찾기</b><br><small>${esc(D.prefs.main?.region||'우리 가족에서 동네를 정할 수 있어요')}</small></span></label><a target="_blank" rel="noopener" href="${map(c.place)}" aria-label="우리 동네 ${c.place} 지도 보기">지도</a></div></fieldset><small>여는 날과 요금은 가기 전에 확인해요.</small>`:`<p style="margin-top:8px">위치: ${esc(D.prefs.main?.region||'우리 동네')} 가까운 곳</p><a class="btn alt" style="margin-top:8px" target="_blank" rel="noopener" href="${map(c.place)}">네이버 지도에서 찾기</a>`}
+    <div id="eat">${eat(c,l)}</div>
     <label class="f" style="margin-top:14px">가는 날<input type="date" id="plan" value="${esc(l.plan||'')}"></label></section>
     <section><h3>이야기 나눠요</h3><p>${c.talk}</p></section>
     <section><label class="f">오늘의 한 줄<input id="line" maxlength="80" value="${esc(l.line||'')}" placeholder="가장 기억에 남는 것은?"></label><div class="row" style="margin-top:12px"><button class="btn" data-done>${l.done?'한 줄 고치기':'해 봤어요, 도장 받기'}</button>${l.done?'<button class="btn alt" data-undo>도장 취소</button>':''}</div></section></div>`}
@@ -207,7 +214,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const t=e.target;
   if('mis'in t.dataset){const m=new Set(log(dlg.id,dlg.kid).mis||[]);t.checked?m.add(+t.dataset.mis):m.delete(+t.dataset.mis);if(!patch({mis:[...m]}))t.checked=!t.checked}
-  else if(t.name==='spot'){if(patch({spot:t.value}))say(t.value==='near'?'우리 동네에서 찾기로 했어요.':t.value+', 갈 곳으로 정했어요.')}
+  else if(t.name==='spot'){if(patch({spot:t.value})){$('#eat').innerHTML=eat(C.find(c=>c.id===dlg.id),{spot:t.value});say(t.value==='near'?'우리 동네에서 찾기로 했어요.':t.value+', 갈 곳으로 정했어요.')}}
   else if(t.id==='look'){look=+t.value;sub='all';max=12;draw()}
   else if(t.id==='plan'&&patch({plan:t.value}))say(t.value?'가는 날을 저장했어요.':'가는 날을 지웠어요.')});
 $('#dlg').addEventListener('close',()=>{if($('#dlg').open)return;dlg=null;document.body.append(toast)});
