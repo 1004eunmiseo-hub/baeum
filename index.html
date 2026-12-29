@@ -2,10 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>배움나들이</title>
-<meta name="claude:search" content="초등 1학년부터 고등 3학년까지 학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱. 아이를 고르면 학년에 맞는 체험 카드가 나오고, 퀴즈와 집에서 해 보기, 가서 찾을 미션을 하고 도장을 모은다. 해 질 녘 산 위의 천문대와 두 학생의 뒷모습을 그린 차분한 첫 화면. 체험학습 앱, 현장학습 플래너, 체험 일기.">
+<meta name="claude:search" content="초등 1학년부터 고등 3학년까지 학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱. 아이를 고르면 학년에 맞는 체험 카드가 나오고, 퀴즈와 집에서 해 보기, 가서 찾을 미션을 하고 도장을 모은다. 별이 빛나는 밤하늘 아래 불을 밝힌 궁궐과 두 아이의 뒷모습을 그린 웅장한 첫 화면. 체험학습 앱, 현장학습 플래너, 체험 일기.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#16384f"><meta name="apple-mobile-web-app-title" content="배움나들이">
+<meta name="theme-color" content="#070e2b"><meta name="apple-mobile-web-app-title" content="배움나들이">
 <meta name="description" content="학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱">
 <style>#inst{background:var(--pane)}#inst .w{display:flex;align-items:center;gap:12px;padding-block:10px}#inst p{flex:1;font-size:15px}#inst .x{flex:none}#inst .btn{flex:none}@media print{#inst{display:none}}</style>
 <style>
@@ -19,16 +19,17 @@ p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
 .sec{padding-block:30px}.sub{color:var(--soft);margin-bottom:16px}
-.hero{background:#16384f;color:#fff;overflow:hidden}
+.hero{position:relative;isolation:isolate;background:linear-gradient(#070e2b,#101c4c 42%,#2b3479 74%,#6a5a9c);color:#fff;overflow:hidden}
 .hero .w{padding-top:20px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kid,.chip{min-height:44px;padding:6px 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;font-size:18px}
-.hero .kid{color:#fff;border-color:#ffffffa6}.hero select.kid{width:auto;min-height:44px;background:transparent;padding:6px 14px}.hero select.kid option{background:#16384f;color:#fff}
+.hero .kid{color:#fff;border-color:#ffffffa6}.hero select.kid{width:auto;min-height:44px;background:transparent;padding:6px 14px}.hero select.kid option{background:#101c4c;color:#fff}
 .kid[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hero .kid[aria-pressed=true]{background:#fff;color:#16384f;border-color:#fff}.hero :focus-visible{outline-color:#ffcf6b}
+.hero .kid[aria-pressed=true]{background:#fff;color:#101c4c;border-color:#fff}.hero :focus-visible{outline-color:#ffcf6b}
 .chip{font-size:16px;border-color:var(--line)}
 .hero h1{margin:20px 0 10px;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.2}.hero .tag{font-size:.62em;font-weight:500;color:#ffcf6b;letter-spacing:-.01em}.hero p{max-width:34em;font-weight:500}
-.hero svg{display:block;width:100%;height:max(200px,27.3vw)}
+.hero svg{display:block;width:100%}.hero .sky{position:absolute;inset:0;height:100%;z-index:-1}.hero .pal{height:clamp(320px,46vw,680px);margin-top:-10px}
+.tw{animation:tw 5s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}.fall{animation:fall 9s ease-in infinite}@keyframes fall{0%,82%{opacity:0;transform:translate(90px,-44px)}88%{opacity:1}96%,100%{opacity:0;transform:translate(-150px,72px)}}@media(prefers-reduced-motion:reduce){.tw,.fall{animation:none}}
 .btn{min-height:48px;padding:8px 22px;border:0;border-radius:14px;background:var(--red);color:light-dark(#fff,#2b0c06);font-size:18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.alt{background:var(--pane);color:var(--ink)}
 .pick{background:var(--sun);color:#12333a}
@@ -119,21 +120,33 @@ function save(col,id,val){
   if(mode==='local')keep();
   else{const key=col+'/'+id;queue[key]=(queue[key]||Promise.resolve()).then(()=>mode==='local'?keep():db.doc(root+key).set(val)).catch(e=>{if(e?.code==='invalid_argument'){mode='local';try{const o=JSON.parse(localStorage.getItem('hanbal')||'{}');for(const c in D)D[c]={...o[c],...D[c]};localStorage.setItem('hanbal-here','1')}catch{}keep();draw();return}if(D[col][id]===val){if(old)D[col][id]=old;else delete D[col][id];draw()}say('저장하지 못했어요. 인터넷 연결을 확인해 주세요.')})}
   draw();return true}
-const scene=`<svg viewBox="0 0 1100 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="해 질 녘 산마루에서 배낭을 멘 두 학생이 천문대와 강가의 박물관을 바라보는 그림"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16384f"/><stop offset=".45" stop-color="#4d8291"/><stop offset=".72" stop-color="#f0b98a"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cf9f"/><stop offset="1" stop-color="#4f8b98"/></linearGradient><linearGradient id="h3"><stop offset="0" stop-color="#b9cdd0"/><stop offset="1" stop-color="#fff0dc"/></linearGradient></defs>
-<path d="M0 0h1100v300H0z" fill="url(#h1)"/>
-<g fill="#fff"><circle cx="90" cy="34" r="1.500"/><circle cx="212" cy="62" r="1.200"/><circle cx="318" cy="26" r="1.800"/><circle cx="452" cy="48" r="1.300"/><circle cx="560" cy="20" r="1.600"/><circle cx="668" cy="54" r="1.200"/><circle cx="790" cy="28" r="1.700"/><circle cx="905" cy="58" r="1.300"/><circle cx="1010" cy="30" r="1.500"/></g>
-<circle cx="700" cy="166" r="58" fill="#ffe0b0" opacity=".35"/><circle cx="700" cy="166" r="31" fill="#ffedcb"/>
-<path d="M0 176q70-34 130-22t120-26q50-22 100 10t110 14q60-26 120 4t130 22q80-46 150-26t110-24q70-16 130 32v140H0z" fill="#8fa9a8"/>
-<path d="M0 206q90-30 170-22 60-44 122-54h150q44 12 84 50 60 22 130 20 90-6 170-22t274 4v118H0z" fill="#4c7480"/>
-<path d="M292 130h150q44 12 84 50l-60 10q-60-40-174-60z" fill="#6b909a"/>
-<path d="M530 210q130-10 220-6t350-10v106H420q50-60 110-90z" fill="url(#h2)"/><path d="M640 222h130M660 236h104M620 252h150" stroke="#ffe9c9" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-<path d="M330 98h76v34h-76z" fill="url(#h3)"/><path d="M322 98a46 46 0 0 1 92 0z" fill="url(#h3)"/><path d="M372 52a46 46 0 0 1 18 7l-12 39h-16z" fill="#16384f"/><path d="m368 82 30-36 9 7-29 36z" fill="#dfe8e6"/><path d="M318 96h100v6H318z" fill="#7f9da3"/><path d="M362 112h13v20h-13z" fill="#16384f"/><path d="M414 114h30v18h-30z" fill="#e9d9c2"/><path d="M421 119h6v6h-6zM432 119h6v6h-6z" fill="#ffcf6b"/>
-<path d="M786 196h168v8H786z" fill="#2f5563"/><path d="M794 160h152v36H794z" fill="#d9c6ae"/><path d="M780 160q46-6 62-28h56q16 22 62 28v6H780z" fill="#254a59"/><path d="M836 130h68v5h-68z" fill="#183848"/><path d="M804 168h18v28h-18zM832 168h18v28h-18zM888 168h18v28h-18zM916 168h18v28h-18z" fill="#ffcf6b"/><path d="M860 168h18v28h-18z" fill="#8f4a36"/>
-<path d="M0 232q110-44 220-24t190 40q90 6 170-6t190 26q160 12 330-32v64H0z" fill="#234a59"/>
-<g fill="#173a49"><path d="m70 262 20-74 20 74zM104 262l15-54 16 54zM988 276l20-82 21 82zM1030 274l16-60 17 60z"/></g>
-<path d="M0 268q150-40 300-22t260 0q120-2 230 28t310-14v40H0z" fill="#0f2937"/>
-<g><path d="M519 246l3-38h22l3 38h-10l-4-24-4 24z" fill="#122f3f"/><path d="M516 174q17-9 34 0l2 38h-38z" fill="#d9573c"/><path d="M521 176q12-6 24 0v28q-12 5-24 0z" fill="#27566a"/><path d="M525 188h16v3h-16z" fill="#6fa3ad"/><path d="M550 176l28-13 3 6-28 18z" fill="#d9573c"/><path d="m577 163 8-4 2 4-7 6z" fill="#e8b48f"/><path d="M515 177l-6 32 6 2 6-24z" fill="#b8432d"/><path d="M528 162h10v12h-10z" fill="#d79f7b"/><path d="M521 153q0-13 12-13t12 13-12 14-12-14z" fill="#1b2430"/>
-<path d="M472 247l2-30h20l3 30h-9l-4-18-4 18z" fill="#1b3a4a"/><path d="M469 191q15-8 30 0l1 29h-32z" fill="#f2c66d"/><path d="M473 193q11-6 22 0v22q-11 5-22 0z" fill="#8a4b52"/><path d="M477 203h14v3h-14z" fill="#d99a92"/><path d="M469 193l-6 24 6 2 5-18zM499 193l6 24-6 2-5-18z" fill="#d9a94c"/><path d="M480 181h9v10h-9z" fill="#d79f7b"/><path d="M473 173q0-12 11-12t12 12q2 12-3 15l-3-4h-11l-4 4q-4-4-2-15z" fill="#2b2027"/></g></svg>`;
+// 첫 화면 그림: 별이 쏟아지는 밤의 궁궐. 모양을 계산해서 그린다
+const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(2027),R=n=>Math.round(n*10)/10;
+const spark=(x,y,r,c='#fff')=>`<path class="tw" style="animation-delay:-${R(rnd()*5)}s" fill="${c}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z"/>`;
+const stars=(()=>{let far='',near='';for(let i=0;i<420;i++){const x=rnd()*1200,band=i%3>0,y=band?620-x*.42+(rnd()+rnd()+rnd()-1.5)*190:rnd()*900;if(y<0||y>900)continue;far+=`M${R(x)} ${R(y)}h0`}
+  for(let i=0;i<70;i++)near+=`M${R(rnd()*1200)} ${R(rnd()*900)}h0`;
+  return `<svg class="sky" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><filter id="bl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="34"/></filter></defs><g transform="rotate(-22.8 600 368)" filter="url(#bl)"><ellipse cx="600" cy="368" rx="720" ry="86" fill="#6f7fe0" opacity=".3"/><ellipse cx="680" cy="360" rx="420" ry="40" fill="#e3b7e6" opacity=".26"/></g><g fill="none" stroke-linecap="round"><path d="${far}" stroke="#cdd8ff" stroke-width="1.7" opacity=".6"/><path d="${near}" stroke="#fff" stroke-width="3" opacity=".85"/></g>${[[705,165,9],[795,118,12,'#ffe6a8'],[905,360,12],[1040,150,10,'#ffe6a8'],[960,250,8],[150,440,10],[235,560,8],[1090,470,9],[470,512,8],[690,522,9]].map(a=>spark(...a)).join('')}<path class="fall" d="M880 120 760 178" stroke="url(#tail)" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="880" y1="120" x2="760" y2="178"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs></svg>`})();
+// 지붕 한 층: 용마루 반폭 a, 높이 y0, 합각 (b,y1), 처마 끝 (e,y2), 처마 가운데 y3
+const roof=(id,a,y0,b,y1,e,y2,y3)=>{const side=s=>`Q${500+s*(a+b)/2} ${y1-3} ${500+s*b} ${y1}Q${500+s*(b+(e-b)*.52)} ${y2+3} ${500+s*e} ${y2}`,c=b+(e-b)*.1,
+  d=`M${500-a} ${y0}Q500 ${y0+5} ${500+a} ${y0}${side(1)}Q${500+c} ${y3} 500 ${y3}Q${500-c} ${y3} ${500-e} ${y2}Q${500-(b+(e-b)*.52)} ${y2+3} ${500-b} ${y1}Q${500-(a+b)/2} ${y1-3} ${500-a} ${y0}z`,eave=`M${500-e} ${y2}Q${500-c} ${y3} 500 ${y3}Q${500+c} ${y3} ${500+e} ${y2}`;
+  let t='';for(let i=-44;i<=44;i++){const u=i/44,k=Math.abs(u),q=1-k,x=2*q*k*c+k*k*e,y=q*q*y3+2*q*k*y3+k*k*y2,s=Math.sign(u);t+=`M${R(500+u*a)} ${y0}Q${R(500+s*(k*a+(x-k*a)*.4))} ${R(y0+(y-y0)*.62)} ${R(500+s*x)} ${R(y)}`}
+  const hip=s=>`M${500+s*a} ${y0}${side(s)}`;
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${eave}" fill="none" stroke="#0e5a56" stroke-width="15" transform="translate(0 7)"/><path d="${eave}" fill="none" stroke="#e8b45a" stroke-width="4" stroke-dasharray="3 6" transform="translate(0 11)"/><path d="${eave}" fill="none" stroke="#c9503d" stroke-width="3" stroke-dasharray="5 4" transform="translate(0 5)"/><path d="${d}" fill="url(#tile)"/><path d="${t}" clip-path="url(#${id})" fill="none" stroke="#0c1736" stroke-width="1.6" opacity=".75"/><path d="${eave}" fill="none" stroke="#7f92c9" stroke-width="2.5"/><path d="M${500-a} ${y0}Q500 ${y0+5} ${500+a} ${y0}${hip(1)}${hip(-1)}" fill="none" stroke="#dfe6fb" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>${[-1,1].map(s=>`<path d="M${500+s*(a-7)} ${y0+2}q${s*2} -14 ${s*13} -15q${s*-3} 8 ${s*1} 17z" fill="#dfe6fb"/>`).join('')}`};
+const bays=(x0,x1,y0,y1,n)=>{const w=(x1-x0)/n;let o=`<path d="M${x0} ${y0}h${x1-x0}v${y1-y0}h${x0-x1}z" fill="url(#lamp)"/>`,l='';for(let i=0;i<n;i++)for(let j=1;j<6;j++)l+=`M${R(x0+w*(i+j/6))} ${y0}V${y1}`;for(let y=y0+7;y<y1;y+=8)l+=`M${x0} ${y}H${x1}`;
+  o+=`<path d="${l}" stroke="#8a3b22" stroke-width="1.3" opacity=".7"/>`;for(let i=0;i<=n;i++)o+=`<path d="M${R(x0+w*i-3.5)} ${y0}h7v${y1-y0}h-7z" fill="#a5352b"/>`;return o};
+const posts=(x0,x1,y,n)=>`<path d="M${x0} ${y-9}H${x1}" stroke="#b9c0dc" stroke-width="2.5"/>`+Array.from({length:n+1},(_,i)=>`<path d="M${R(x0+(x1-x0)*i/n-2)} ${y-13}h4v13h-4z" fill="#d5daee"/>`).join('');
+const hall=`${bays(362,638,222,254,5)}${roof('r1',108,92,150,146,262,176,206)}${bays(292,708,298,352,7)}<path d="M474 298h52v54h-52z" fill="#ffe9b0"/>${roof('r2',152,246,182,256,330,268,292)}<path d="M480 208h40v17h-40z" fill="#0d1a3c" stroke="#e8b45a" stroke-width="2"/>`;
+const wing=s=>`<g transform="translate(${500+s*395} 0)"><path d="M-170 338h340v36h-340z" fill="#5a2433"/><path d="${Array.from({length:12},(_,i)=>`M${-162+i*28} 342h18v28h-18z`).join('')}" fill="#f2a950" opacity=".8"/><path d="M-186 340q186-6 372 0l-14-26H-172z" fill="#1a2856"/><path d="M-172 314H172" stroke="#c8d2f3" stroke-width="3.5"/><path d="M-186 340q186-6 372 0" fill="none" stroke="#6f82bb" stroke-width="2"/></g>`;
+const lantern=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cy="-31" r="26" fill="url(#halo)"/><path d="M-3-22h6V0h-6zM-8-2H8v4H-8z" fill="#8d95b8"/><path d="M-7-40H7l2 18H-9z" fill="#ffd98a"/><path d="M-12-40 0-50 12-40z" fill="#5d6791"/></g>`;
+const scene=`${stars}<svg class="pal" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="은하수와 별이 빛나는 밤하늘 아래 불을 밝힌 웅장한 궁궐을 두 아이가 바라보는 그림"><defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40528f"/><stop offset="1" stop-color="#1b2a5c"/></linearGradient><linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f09a3e"/><stop offset="1" stop-color="#ffdc8c"/></linearGradient><linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f93b8"/><stop offset="1" stop-color="#565d8c"/></linearGradient><linearGradient id="yard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d7c"/><stop offset="1" stop-color="#161f49"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffc766" stop-opacity=".62"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient></defs>
+<path d="M-10 330V250q60-40 110-46 60-50 110-100 26-22 52 4 60 66 120 92 90-20 170-6 70-40 130-70 30-10 60 18 50 50 110 60 80 10 160 40v90z" fill="#26336e"/><path d="M-10 360v-70q120-40 240-22 140 16 270 0t270-14q130 0 240 40v70z" fill="#18234f"/>
+<ellipse cx="500" cy="300" rx="430" ry="150" fill="url(#halo)"/>${wing(-1)}${wing(1)}
+<path d="M-10 374h1020v90H-10z" fill="url(#yard)"/><path d="M455 398h90l70 66H385z" fill="#8086b0"/><path d="M485 398h30l24 66h-78z" fill="#a9aed0"/><path d="M-10 412h1020M-10 432h1020M300 398 120 464M380 398 270 464M620 398l110 66M700 398l180 66" stroke="#7d84b4" stroke-width="1.200" opacity=".5"/>
+<path d="M196 374h608v26H196z" fill="url(#stone)"/>${posts(196,804,374,24)}<path d="M240 350h520v24H240z" fill="url(#stone)"/>${posts(240,760,350,20)}${hall}
+<path d="M454 350h92l14 50H440z" fill="#c5c9e2"/><path d="M451 360h98M448 370h104M446 380h108M443 390h114" stroke="#5a618f" stroke-width="2"/><path d="M486 350h28l5 50h-38z" fill="#e6d3b4"/>
+${lantern(352,424,.8)}${lantern(648,424,.8)}${lantern(296,450,1.100)}${lantern(704,450,1.100)}
+<ellipse cx="560" cy="455" rx="46" ry="5" fill="#0b1433" opacity=".6"/><g transform="translate(174 268) scale(.76)"><g><path d="M519 246l3-38h22l3 38h-10l-4-24-4 24z" fill="#122f3f"/><path d="M516 174q17-9 34 0l2 38h-38z" fill="#d9573c"/><path d="M521 176q12-6 24 0v28q-12 5-24 0z" fill="#27566a"/><path d="M525 188h16v3h-16z" fill="#6fa3ad"/><path d="M550 176l28-13 3 6-28 18z" fill="#d9573c"/><path d="m577 163 8-4 2 4-7 6z" fill="#e8b48f"/><path d="M515 177l-6 32 6 2 6-24z" fill="#b8432d"/><path d="M528 162h10v12h-10z" fill="#d79f7b"/><path d="M521 153q0-13 12-13t12 13-12 14-12-14z" fill="#1b2430"/>
+<path d="M472 247l2-30h20l3 30h-9l-4-18-4 18z" fill="#1b3a4a"/><path d="M469 191q15-8 30 0l1 29h-32z" fill="#f2c66d"/><path d="M473 193q11-6 22 0v22q-11 5-22 0z" fill="#8a4b52"/><path d="M477 203h14v3h-14z" fill="#d99a92"/><path d="M469 193l-6 24 6 2 5-18zM499 193l6 24-6 2-5-18z" fill="#d9a94c"/><path d="M480 181h9v10h-9z" fill="#d79f7b"/><path d="M473 173q0-12 11-12t12 12q2 12-3 15l-3-4h-11l-4 4q-4-4-2-15z" fill="#2b2027"/></g></g></svg>`;
 const kidRow=()=>`<div class="row" role="group" aria-label="아이 고르기">${kids().map(k=>`<button class="kid" data-kid="${esc(k.id)}" aria-pressed="${k.id===cur().id}">${esc(k.name)} · ${gname(k.now)}</button>`).join('')}</div>`;
 const SIDO=['서울','경기','인천','강원','충북','충남','대전','세종','전북','전남','광주','경북','경남','대구','울산','부산','제주'];
 const VEN=new Map(SPOTS.flatMap(v=>v[1].split(';').filter(Boolean).map(x=>x.split('|'))));
