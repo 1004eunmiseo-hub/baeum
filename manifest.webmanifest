@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "한발 먼저 체험",
- "short_name": "한발 먼저",
+ "name": "배움나들이",
+ "short_name": "배움나들이",
  "lang": "ko",
  "description": "학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱",
  "start_url": "./",

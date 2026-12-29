@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>한발 먼저 체험</title>
+<title>배움나들이</title>
 <meta name="claude:search" content="초등 1학년부터 고등 3학년까지 학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱. 아이를 고르면 학년에 맞는 체험 카드가 나오고, 퀴즈와 집에서 해 보기, 가서 찾을 미션을 하고 도장을 모은다. 해 질 녘 산 위의 천문대와 두 학생의 뒷모습을 그린 차분한 첫 화면. 체험학습 앱, 현장학습 플래너, 체험 일기.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#16384f"><meta name="apple-mobile-web-app-title" content="한발 먼저">
+<meta name="theme-color" content="#16384f"><meta name="apple-mobile-web-app-title" content="배움나들이">
 <meta name="description" content="학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱">
 <style>#inst{background:var(--pane)}#inst .w{display:flex;align-items:center;gap:12px;padding-block:10px}#inst p{flex:1;font-size:15px}#inst .x{flex:none}#inst .btn{flex:none}@media print{#inst{display:none}}</style>
 <style>
@@ -27,7 +27,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 .kid[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .hero .kid[aria-pressed=true]{background:#fff;color:#16384f;border-color:#fff}.hero :focus-visible{outline-color:#ffcf6b}
 .chip{font-size:16px;border-color:var(--line)}
-.hero h1{margin:20px 0 10px;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.2}.hero p{max-width:34em;font-weight:500}
+.hero h1{margin:20px 0 10px;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.2}.hero .tag{font-size:.62em;font-weight:500;color:#ffcf6b;letter-spacing:-.01em}.hero p{max-width:34em;font-weight:500}
 .hero svg{display:block;width:100%;height:max(200px,27.3vw)}
 .btn{min-height:48px;padding:8px 22px;border:0;border-radius:14px;background:var(--red);color:light-dark(#fff,#2b0c06);font-size:18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.alt{background:var(--pane);color:var(--ink)}
@@ -145,7 +145,7 @@ const gridH=g=>{const h=hits(g);return h.length?`<div class="grid">${h.slice(0,m
 function home(){
   const k=cur(),g=gr(k),all=C.filter(c=>c.g===g).sort((a,b)=>order.indexOf(a.s)-order.indexOf(b.s)),left=all.filter(c=>!log(c.id).done),pick=left[Math.floor(Date.now()/6048e5)*7%(left.length||1)];
   if(sub!=='all'&&!all.some(c=>c.s===sub))sub='all';
-  return `<header class="hero"><div class="w">${kidRow()}<h1>학교에서 배우기 전에<br>한발 먼저 만나요</h1><p>${look?`지금 ${gname(g)} 체험을 둘러보고 있어요.`:`${esc(k.name)}에게 맞는 ${gname(g)} 체험이에요.`} 퀴즈로 맛보고, 집에서 해 보고, 직접 가 봐요.</p>${mode!=="wait"&&!Object.keys(D.kids).length?`<p style="margin-top:10px">지금은 예시 아이예요. <a href="#family" style="color:inherit">우리 아이로 바꾸기</a></p>`:""}
+  return `<header class="hero"><div class="w">${kidRow()}<h1>배움나들이<br><span class="tag">주말엔 교과서 여행</span></h1><p>${look?`지금 ${gname(g)} 체험을 둘러보고 있어요.`:`${esc(k.name)}에게 맞는 ${gname(g)} 체험이에요.`} 퀴즈로 맛보고, 집에서 해 보고, 직접 가 봐요.</p>${mode!=="wait"&&!Object.keys(D.kids).length?`<p style="margin-top:10px">지금은 예시 아이예요. <a href="#family" style="color:inherit">우리 아이로 바꾸기</a></p>`:""}
   <div class="row" style="margin-top:14px"><button class="kid" data-next="0" aria-pressed="${!look&&(!next||k.now>11)}">지금 ${gname(k.now)}</button>${k.now<12?`<button class="kid" data-next="1" aria-pressed="${!look&&next}">새 학년 ${gname(k.now+1)}</button>`:''}<select id="look" class="kid" aria-label="다른 학년 보기"><option value="0">다른 학년 보기</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${look===i+1?'selected':''}>${gname(i+1)}</option>`).join('')}</select></div></div>${scene}</header>
   ${pick?`<section class="pick"><div class="w">${ic(pick.s)}<div><p>이번 주 추천 · ${SUB[pick.s]}</p><h2>${pick.t}</h2><p>${pick.learn}</p></div><button class="btn" data-card="${pick.id}">시작하기</button></div></section>`:''}
   <section class="w sec"><h2>${gname(g)} 체험 카드</h2>${all.length?`<p class="sub">${all.length}장 중 ${all.length-left.length}장에 도장을 받았어요.</p><div class="row">${['all',...new Set(all.map(c=>c.s))].map(s=>`<button class="chip" data-sub="${s}" aria-pressed="${s===sub}">${SUB[s]||'전체'}</button>`).join('')}</div><label class="f" style="margin-top:14px">카드 찾기<input id="find" type="search" value="${esc(find)}" placeholder="예: 별, 박물관, 분수"></label><div id="hits">${gridH(g)}</div>`:'<p class="sub">학교 공부를 모두 마쳤어요. 위에서 다른 학년의 카드를 골라 볼 수 있어요.</p>'}</section>
@@ -159,7 +159,7 @@ function journal(){
 function family(){return `<div class="w sec"><h1 style="margin-bottom:24px">우리 가족</h1><h2>아이</h2><p class="sub">이름 대신 별명을 써도 좋아요. 학년은 해마다 3월에 저절로 올라가요.</p><div class="list">${kids().map(k=>`<div><h3>${esc(k.name)} · ${gname(k.now)}</h3><button class="btn alt" data-edit="${esc(k.id)}">고치기</button></div>`).join('')}</div><button class="btn" data-edit="new" style="margin-top:16px">아이 추가</button>
   <h2 style="margin-top:36px">우리 동네</h2><p class="sub">${esc(D.prefs.main?.region||'아직 정하지 않았어요.')} 지도에서 체험할 곳을 찾을 때 써요.</p><button class="btn alt" data-region>동네 정하기</button>
   <h2 style="margin-top:36px">알아 두세요</h2><p>카드는 2022 개정 교육과정의 학년군 내용을 바탕으로 쓴 예시예요. 학교와 교과서, 고등학교 선택 과목에 따라 배우는 학년과 순서가 다를 수 있어요. 여는 날과 요금은 가기 전에 그곳의 안내를 확인하고, 바깥 체험은 어른과 함께해요.</p></div>`}
-function about(){return `<header class="hero"><div class="w"><h1>먼저 가 보면,<br>수업이 반가워져요</h1><p>한발 먼저는 학교에서 배울 내용을 가족 나들이와 이어 주는 앱이에요.</p></div>${scene}</header><div class="w sec"><h2>왜 만들었나요</h2><p style="max-width:40em">직접 보고 만져 본 것은 교실에서 다시 만났을 때 반가워요. 그런데 학년이 다른 아이들과 나들이를 가려면, 각자 무엇을 배우는지 알고 모두에게 맞는 곳을 찾아야 해요. 그 준비를 카드 한 장으로 줄이고 싶었어요.</p></div>
+function about(){return `<header class="hero"><div class="w"><h1>배움나들이<br><span class="tag">주말엔 교과서 여행</span></h1><p>배움나들이는 학교에서 배울 내용을 가족 나들이와 이어 주는 앱이에요.</p></div>${scene}</header><div class="w sec"><h2>왜 만들었나요</h2><p style="max-width:40em">직접 보고 만져 본 것은 교실에서 다시 만났을 때 반가워요. 그런데 학년이 다른 아이들과 나들이를 가려면, 각자 무엇을 배우는지 알고 모두에게 맞는 곳을 찾아야 해요. 그 준비를 카드 한 장으로 줄이고 싶었어요.</p></div>
   <section class="duo"><div class="w sec"><h2>어떻게 쓰나요</h2>${[['고르기','아이를 누르면 지금 학년과 새 학년에 맞는 카드가 나와요.','매주 한 장을 추천하고, 과목별로도 볼 수 있어요.'],['맛보기','퀴즈를 풀고 집에 있는 물건으로 먼저 해 봐요.','틀려도 다시 고를 수 있고, 맞히면 까닭을 알려 줘요.'],['가 보기','지도에서 가까운 곳을 찾고 미션을 하나씩 해요.','형제자매는 같은 곳에서 서로 다른 역할을 맡아요.'],['남기기','오늘의 한 줄을 쓰고 도장을 받아요.','아이마다 체험 일기가 따로 쌓여요.']].map(([t,a,b])=>`<article><h3>${t}</h3><p>${a}</p><p>${b}</p></article>`).join('')}</div></section>
   <div class="w sec"><h2>지금 담긴 것</h2><p>초등 1학년부터 고등 3학년까지 체험 카드 ${C.filter(c=>c.g).length}장과 형제자매 활동 ${DUO.length}가지예요. 광고와 결제는 없어요.</p><h2 style="margin-top:28px">기록은 어디에 남나요</h2><p>계정에 저장할 수 있으면 내 계정에, 아니면 지금 쓰는 기기에 남아요. 다른 가족의 화면에는 우리 아이의 기록이 보이지 않아요.</p><a class="btn" style="margin-top:20px" href="#home">체험 보러 가기</a></div>`}
 function draw(){
