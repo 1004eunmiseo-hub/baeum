@@ -53,7 +53,7 @@ dialog::backdrop{background:#0b2328b3}
 .opts{display:grid;gap:8px;margin-top:10px}.opts button{min-height:48px;text-align:left;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:transparent}
 .opts .ok{background:var(--sun);color:#12333a;border-color:var(--sun)}.opts :disabled{cursor:default}.opts .no{text-decoration:line-through;color:var(--soft)}
 .chk{display:flex;gap:12px;align-items:center;min-height:44px}.spots{border:0;padding:0;margin:14px 0 6px}.spots legend{padding:0;font-weight:700}.spots>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.spots label{flex:1;padding:8px 0;line-height:1.4}.spots a{color:inherit;min-width:48px;min-height:44px;display:grid;place-items:center}
-#eat{margin-top:14px;padding:14px;border-radius:14px;background:light-dark(#fff4d6,#3a3320)}#eat h4{margin:0;font-size:17px}#eat p{font-size:15px}#eat .row{margin-top:10px}#eat .btn{flex:1 1 150px;font-size:16px;padding-inline:12px;background:var(--bg)}
+#eat{margin-top:14px;padding:14px;border-radius:14px;background:light-dark(#fff4d6,#3a3320)}#eat h4{margin:0;font-size:17px}#eat p{font-size:15px}#eat .row{margin-top:10px}#eat .btn{flex:1 1 90px;font-size:16px;padding-inline:12px;background:var(--bg)}
 .chk input{width:24px;height:24px;flex:none;accent-color:var(--red)}
 label.f{display:grid;gap:4px;font-weight:500}
 input:not([type=checkbox],[type=radio]),select{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -156,7 +156,7 @@ const pin=(n,a)=>'https://map.naver.com/p/search/'+encodeURIComponent(a+' '+n.re
 const eat=(c,l)=>{const v=c.spots.find(v=>v[0]===l.spot),g=D.prefs.main?.region||'';if(!v&&c.spots.length&&l.spot!=='near')return '<h4>근처 맛집</h4><p>위에서 갈 곳을 고르면 그 근처 맛집을 찾아 줘요.</p>';
   if(!v&&!g)return '<h4>근처 맛집</h4><p>우리 가족에서 동네를 정하면 동네 맛집을 찾아 줘요.</p>';
   const q=v?v[1]+' '+v[0].replace(/\(.*\)/,'').trim():g,e=encodeURIComponent;
-  return `<h4>${esc(v?v[0]:g)} 근처 맛집</h4><p>지도에서 평점과 리뷰 수를 보고 세 곳쯤 비교해 골라요.</p><div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${e(q+' 근처 맛집')}">카카오맵에서 보기</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${e(q+' 근처 맛집')}">구글 지도에서 보기</a></div>`};
+  return `<h4>${esc(v?v[0]:g)} 근처 맛집</h4><p>지도를 열어 평점과 리뷰를 보고 세 곳쯤 비교해 골라요.</p><div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${e(q+' 근처 맛집')}">네이버 지도</a><a class="btn alt" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${e(q+' 근처 맛집')}">카카오맵</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${e(q+' 근처 맛집')}">구글 지도</a></div>`};
 const map=p=>'https://map.naver.com/p/search/'+encodeURIComponent(((D.prefs.main?.region||'')+' '+p).trim());
 function journal(){
   const k=cur(),a=C.map(c=>({c,l:log(c.id)})),done=a.filter(x=>x.l.done).sort((x,y)=>y.l.done.localeCompare(x.l.done)),plan=a.filter(x=>x.l.plan&&!x.l.done).sort((x,y)=>x.l.plan.localeCompare(y.l.plan));
