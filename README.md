@@ -4,7 +4,7 @@
 
 학교에서 배울 내용을 체험활동으로 미리 만나는 가족용 앱입니다.
 
-**앱 열기:** https://1004eunmiseo-hub.github.io/baeum-nadeuri/
+**앱 열기:** https://1004eunmiseo-hub.github.io/baeum/
 
 - 초등 1학년부터 고등 3학년까지 체험 카드 595장
 - 퀴즈, 집에서 해 보기, 가 볼 곳 고르기, 체험 일기와 도장
