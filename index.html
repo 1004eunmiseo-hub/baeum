@@ -103,7 +103,7 @@ const day=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>St
 const now=new Date(),mon=now.getMonth()+1,SY=now.getFullYear()-(mon<3?1:0),winter=mon===12||mon<3;
 const base={k1:{name:'첫째',grade:5,sy:2026},k2:{name:'둘째',grade:1,sy:2026}};
 const D={kids:{},logs:{},prefs:{}};
-let root='',kid='k1',next=winter,sub='all',look=0,find='',area='',max=12,db=null,mode='wait',dlg=null,tt;
+let root='',kid='k1',next=winter,sub='all',look=0,find='',area='',plc='',max=12,db=null,mode='wait',dlg=null,tt;
 const kids=()=>Object.entries({...base,...D.kids}).filter(([,k])=>!k.gone).map(([id,k])=>({id,...k,now:(+k.grade||1)+SY-(+k.sy||SY)}));
 const cur=()=>{const a=kids();return a.find(k=>k.id===kid)||a[0]};
 const gr=k=>look||(k.now+(next&&k.now<12?1:0)),gname=g=>g<7?`초등 ${g}학년`:g<10?`중학 ${g-6}학년`:g<13?`고등 ${g-9}학년`:'졸업';
@@ -166,8 +166,11 @@ const pin=(n,a)=>'https://map.naver.com/p/search/'+encodeURIComponent(a+' '+n.re
 const foods=n=>(EATS[n]||[]).map(([f,kind,m])=>{const q=encodeURIComponent(VEN.get(n)+' '+f);return `<a class="food" target="_blank" rel="noopener" href="${m==='k'?'https://map.kakao.com/link/search/'+q:'https://www.google.com/maps/search/?api=1&query='+q}"><b>${f}</b><small>${kind}</small></a>`}).join('');
 const maps3=q=>{const e=encodeURIComponent(q);return `<div class="row maps"><a class="btn alt" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${e}">네이버 지도</a><a class="btn alt" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${e}">카카오맵</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${e}">구글 지도</a></div>`};
 const FROM='2026년 12월에 구글 지도와 카카오맵의 평점과 리뷰를 보고 골랐어요. 여는 시간은 가기 전에 확인해요.';
-const eatsH=()=>{const d=area||homeDo(),a=Object.keys(EATS).filter(n=>VEN.get(n)?.startsWith(d));
-  return `<section class="w sec" id="eats"><h2>나들이 맛집 추천</h2><p class="sub">${d?`${d}에서 가 볼 곳과 그 근처 식당이에요.`:'지역을 고르면 그 지역 추천만 볼 수 있어요.'}</p>${areaSel('area2')}${a.length?`<div class="eats">${a.map(n=>`<div><h3>${n}</h3><small>${VEN.get(n)}</small>${foods(n)}</div>`).join('')}</div><small>${FROM}</small>`:`<p style="margin:16px 0 10px">${d} 추천은 아직 없어요. 지도에서 평점과 리뷰를 보고 찾아보세요.</p>${maps3((area?area:D.prefs.main?.region||d)+' 맛집')}`}</section>`};
+// 갈 장소를 고르면 그 장소 근처 맛집. 안 고르면 추천이 있는 장소를 우리 동네와 가까운 곳부터 몇 곳 보여 준다
+const eatsH=()=>{const h=homeDo(),inA=n=>VEN.get(n).startsWith(area),ko=(a,b)=>a.localeCompare(b,'ko'),all=[...VEN.keys()].filter(inA).sort(ko),yes=all.filter(n=>EATS[n]),no=all.filter(n=>!EATS[n]);
+  const o=n=>`<option value="${esc(n)}" ${plc===n?'selected':''}>${esc(n)} · ${esc(VEN.get(n))}</option>`,g=(t,a)=>a.length?`<optgroup label="${t}">${a.map(o).join('')}</optgroup>`:'';
+  const show=plc?[plc]:[...yes].sort((a,b)=>h?VEN.get(b).startsWith(h)-VEN.get(a).startsWith(h):0).slice(0,6);
+  return `<section class="w sec" id="eats"><h2>나들이 맛집 추천</h2><p class="sub">갈 장소를 고르면 그 근처 맛집 세 곳을 알려 줘요.</p>${areaSel('area2')}<label class="f" style="margin-top:14px">장소 고르기<select id="plc" data-plc><option value="">장소를 골라 주세요</option>${g('추천 맛집이 있는 곳',yes)}${g('지도로 찾아보는 곳',no)}</select></label>${show.length?`<div class="eats">${show.map(n=>`<div><h3>${esc(n)}</h3><small>${esc(VEN.get(n))}</small>${foods(n)}</div>`).join('')}</div>`:''}${plc&&!EATS[plc]?'<p style="margin:0 0 10px">이곳 추천은 아직 없어요. 지도에서 평점과 리뷰를 보고 찾아보세요.</p>':show.length?`<small>${FROM}</small>`:'<p style="margin:16px 0 0">이 지역 추천은 아직 없어요. 장소를 고르면 지도로 찾아 줘요.</p>'}${plc?maps3(VEN.get(plc)+' '+plc.replace(/\(.*\)/,'').trim()+' 근처 맛집'):''}</section>`};
 const eat=(c,l)=>{const v=c.spots.find(v=>v[0]===l.spot),g=D.prefs.main?.region||'';if(!v&&c.spots.length&&l.spot!=='near')return '<h4>근처 맛집</h4><p>위에서 갈 곳을 고르면 그 근처 맛집을 찾아 줘요.</p>';
   if(!v&&!g)return '<h4>근처 맛집</h4><p>우리 가족에서 동네를 정하면 동네 맛집을 찾아 줘요.</p>';
   const q=v?v[1]+' '+v[0].replace(/\(.*\)/,'').trim():g,f=v?foods(v[0]):'';
@@ -230,15 +233,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const t=e.target;
   if('mis'in t.dataset){const m=new Set(log(dlg.id,dlg.kid).mis||[]);t.checked?m.add(+t.dataset.mis):m.delete(+t.dataset.mis);if(!patch({mis:[...m]}))t.checked=!t.checked}
   else if(t.name==='spot'){if(patch({spot:t.value})){$('#eat').innerHTML=eat(C.find(c=>c.id===dlg.id),{spot:t.value});say(t.value==='near'?'우리 동네에서 찾기로 했어요.':t.value+', 갈 곳으로 정했어요.')}}
-  else if('area'in t.dataset){area=t.value;max=12;const low=t.id==='area2';draw();$('#'+t.id)?.focus({preventScroll:true});if(low)$('#eats').scrollIntoView()}
+  else if('plc'in t.dataset){plc=t.value;draw();$('#plc')?.focus({preventScroll:true});$('#eats').scrollIntoView()}
+  else if('area'in t.dataset){area=t.value;plc='';max=12;const low=t.id==='area2';draw();$('#'+t.id)?.focus({preventScroll:true});if(low)$('#eats').scrollIntoView()}
   else if(t.id==='look'){look=+t.value;sub='all';max=12;draw()}
   else if(t.id==='plan'&&patch({plan:t.value}))say(t.value?'가는 날을 저장했어요.':'가는 날을 지웠어요.')});
 $('#dlg').addEventListener('close',()=>{if($('#dlg').open)return;dlg=null;document.body.append(toast)});
 document.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value.trim();max=12;$('#hits').innerHTML=gridH(gr(cur()))}});
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({kid,next,sub,look,find,area,dlg,vals:Object.fromEntries([...$('#dlg').querySelectorAll('input:not([type=checkbox],[type=radio]),select')].map(e=>[e.id,e.value]))}));
-const boot=d=>{if(d?.kid){kid=d.kid;next=d.next;sub=d.sub;look=d.look||0;find=d.find||'';area=d.area||''}draw();if(d?.dlg)open(d.dlg.type,d.dlg.id,d.vals)};
+hot?.snapshot?.(()=>({kid,next,sub,look,find,area,plc,dlg,vals:Object.fromEntries([...$('#dlg').querySelectorAll('input:not([type=checkbox],[type=radio]),select')].map(e=>[e.id,e.value]))}));
+const boot=d=>{if(d?.kid){kid=d.kid;next=d.next;sub=d.sub;look=d.look||0;find=d.find||'';area=d.area||'';plc=VEN.has(d.plc)?d.plc:''}draw();if(d?.dlg)open(d.dlg.type,d.dlg.id,d.vals)};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 const local=()=>{mode='local';try{const o=JSON.parse(localStorage.getItem('hanbal')||'{}');for(const c in D)Object.assign(D[c],o[c])}catch{}draw()};
 (async()=>{
