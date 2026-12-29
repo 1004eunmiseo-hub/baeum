@@ -1,5 +1,5 @@
 // build_app.py 가 만든다. 내용이 바뀌면 V 도 바뀌어 새 파일을 받는다
-const V='hanbal-bc480b163c',F='hanbal-font',L=["./", "cards.js", "spots.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
+const V='hanbal-117927111e',F='hanbal-font',L=["./", "cards.js", "spots.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('hanbal-')&&n!==V&&n!==F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
